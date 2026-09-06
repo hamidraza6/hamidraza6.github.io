@@ -3,425 +3,1199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Hamid Raza | Data Science Portfolio</title>
+
 <meta name="description" content="Hamid Raza - AI Student & Data Scientist portfolio showcasing machine learning, data analysis, and dashboard projects.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-  :root{
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 7%;
-    --card2: 240 10% 9%;
-    --muted: 240 5% 15%;
-    --muted-foreground: 240 5% 65%;
-    --border: 240 5% 15%;
-    --ai-blue: 217 91% 60%;
-    --ai-cyan: 189 85% 65%;
-    --ai-purple: 263 70% 58%;
-    --radius: 0.75rem;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Inter',sans-serif;
-    background-color:hsl(var(--background));
-    color:hsl(var(--foreground));
-    line-height:1.6;
-    background-image:
-      radial-gradient(circle at 25% 25%, hsl(var(--ai-purple) / 0.06) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, hsl(var(--ai-blue) / 0.06) 0%, transparent 50%);
-  }
-  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
-  a{color:inherit;text-decoration:none;}
 
-  .text-gradient{
-    background:linear-gradient(90deg, hsl(var(--ai-purple)), hsl(var(--ai-blue)));
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
+:root{
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 7%;
+  --card2: 240 10% 9%;
+  --muted: 240 5% 15%;
+  --muted-foreground: 240 5% 65%;
+  --border: 240 5% 15%;
+  --ai-blue: 217 91% 60%;
+  --ai-cyan: 189 85% 65%;
+  --ai-purple: 263 70% 58%;
+  --radius: 0.75rem;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background-color:hsl(var(--background));
+  color:hsl(var(--foreground));
+  line-height:1.6;
+
+  background-image:
+    radial-gradient(circle at 25% 25%, hsl(var(--ai-purple) / 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, hsl(var(--ai-blue) / 0.06) 0%, transparent 50%);
+}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.text-gradient{
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)),
+    hsl(var(--ai-blue))
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  display:inline-block;
+}
+
+
+/* ================= NAV ================= */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:50;
+  transition:all .3s ease;
+  background:transparent;
+}
+
+nav.scrolled{
+  background:hsl(var(--background) / 0.8);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid hsl(var(--border));
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 0;
+}
+
+.logo{
+  font-weight:700;
+  font-size:1.25rem;
+}
+
+.nav-links{
+  display:flex;
+  gap:8px;
+  list-style:none;
+}
+
+.nav-links button{
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.95rem;
+  color:hsl(var(--foreground) / 0.8);
+  position:relative;
+  padding:8px 16px;
+  transition:color .3s;
+}
+
+.nav-links button:hover{
+  color:hsl(var(--foreground));
+}
+
+.nav-links button::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:0;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)),
+    hsl(var(--ai-blue))
+  );
+  transition:all .3s;
+}
+
+.nav-links button:hover::after{
+  width:100%;
+  left:0;
+}
+
+@media (max-width:768px){
+  .nav-links{
+    display:none;
+  }
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+
+  /* hero-bg.jpg is in the same folder as index.html */
+  background-image:url('./hero-bg.jpg');
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  text-align:center;
+  padding:0 24px;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:hsl(var(--background) / 0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:800px;
+}
+
+.hero h1{
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.hero .tagline{
+  font-size:clamp(1.1rem,3vw,1.5rem);
+  color:hsl(var(--muted-foreground));
+  margin-bottom:28px;
+}
+
+.hero .bio{
+  font-size:1.1rem;
+  max-width:640px;
+  margin:0 auto 44px;
+  color:hsl(var(--foreground)/0.9);
+}
+
+.hero-btns{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 32px;
+  border-radius:9999px;
+  font-weight:600;
+  font-size:1rem;
+  cursor:pointer;
+  transition:all .3s;
+  border:none;
+  font-family:inherit;
+}
+
+.btn-primary{
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)),
+    hsl(var(--ai-blue))
+  );
+
+  color:#fff;
+
+  box-shadow:0 0 40px hsl(var(--ai-purple)/0.3);
+}
+
+.btn-primary:hover{
+  box-shadow:0 0 60px hsl(var(--ai-purple)/0.5);
+  transform:translateY(-2px);
+}
+
+.btn-outline{
+  background:transparent;
+  color:hsl(var(--foreground));
+  border:2px solid hsl(var(--ai-purple)/0.5);
+}
+
+.btn-outline:hover{
+  background:hsl(var(--ai-purple)/0.1);
+}
+
+.float-dot{
+  position:absolute;
+  border-radius:50%;
+  opacity:.6;
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
   }
 
-  /* Nav */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    transition:all .3s ease;
-    background:transparent;
+  50%{
+    transform:translateY(-20px);
   }
-  nav.scrolled{
-    background:hsl(var(--background) / 0.8);
-    backdrop-filter:blur(16px);
-    border-bottom:1px solid hsl(var(--border));
+}
+
+
+/* ================= SECTIONS ================= */
+
+section{
+  padding:100px 0;
+}
+
+.section-alt{
+  background:hsl(var(--muted)/0.3);
+}
+
+h2.section-title{
+  font-size:clamp(2rem,5vw,2.75rem);
+  font-weight:700;
+  text-align:center;
+  margin-bottom:64px;
+}
+
+.card{
+  background:linear-gradient(
+    145deg,
+    hsl(var(--card)),
+    hsl(var(--card2))
+  );
+
+  border:1px solid hsl(var(--border));
+  border-radius:var(--radius);
+
+  box-shadow:0 10px 40px -10px rgba(0,0,0,.3);
+
+  padding:40px;
+
+  transition:all .3s ease;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px -10px rgba(0,0,0,.4);
+}
+
+.fade-in{
+  opacity:0;
+  transform:translateY(32px);
+  transition:all .7s ease-out;
+}
+
+.fade-in.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+
+/* ================= ABOUT ================= */
+
+#about .card p{
+  color:hsl(var(--muted-foreground));
+  margin-bottom:24px;
+  font-size:1.05rem;
+}
+
+#about .card p:last-child{
+  margin-bottom:0;
+}
+
+.highlight{
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)),
+    hsl(var(--ai-blue))
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:600;
+}
+
+
+/* ================= EDUCATION ================= */
+
+.edu-card{
+  display:flex;
+  gap:24px;
+  align-items:flex-start;
+  margin-bottom:32px;
+}
+
+.edu-card:last-child{
+  margin-bottom:0;
+}
+
+.icon-box{
+  padding:16px;
+  border-radius:12px;
+  flex-shrink:0;
+
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)/0.2),
+    hsl(var(--ai-blue)/0.2)
+  );
+}
+
+.icon-box i{
+  font-size:1.5rem;
+
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)),
+    hsl(var(--ai-blue))
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.edu-card .date{
+  font-size:.85rem;
+  color:hsl(var(--muted-foreground));
+  margin-bottom:4px;
+}
+
+.edu-card h3{
+  font-size:1.5rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.edu-card .org{
+  color:hsl(var(--muted-foreground));
+  margin-bottom:8px;
+}
+
+.edu-card .note{
+  margin-top:20px;
+  padding:16px;
+  background:hsl(var(--muted)/0.5);
+  border-radius:8px;
+  font-size:.9rem;
+  color:hsl(var(--muted-foreground));
+}
+
+
+/* ================= CERTIFICATES ================= */
+
+.certificates-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:32px;
+}
+
+.certificate-card{
+  position:relative;
+}
+
+.certificate-card .icon-box{
+  width:fit-content;
+  margin-bottom:20px;
+}
+
+.certificate-card h3{
+  font-size:1.3rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.certificate-card p{
+  color:hsl(var(--muted-foreground));
+  margin-bottom:6px;
+}
+
+.certificate-card span{
+  display:block;
+  color:hsl(var(--muted-foreground));
+  font-size:.9rem;
+  margin-bottom:20px;
+}
+
+.certificate-card a{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:9999px;
+
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)),
+    hsl(var(--ai-blue))
+  );
+
+  color:#fff;
+  font-size:.9rem;
+  font-weight:600;
+
+  transition:all .3s;
+}
+
+.certificate-card a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px hsl(var(--ai-purple)/0.3);
+}
+
+@media (max-width:768px){
+  .certificates-grid{
+    grid-template-columns:1fr;
   }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
-  .logo{font-weight:700;font-size:1.25rem;}
-  .nav-links{display:flex;gap:8px;list-style:none;}
-  .nav-links button{
-    background:none;border:none;cursor:pointer;font-family:inherit;font-size:.95rem;
-    color:hsl(var(--foreground) / 0.8);
-    position:relative;padding:8px 16px;transition:color .3s;
+}
+
+
+/* ================= SKILLS ================= */
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:32px;
+}
+
+@media (max-width:768px){
+  .skills-grid{
+    grid-template-columns:1fr;
   }
-  .nav-links button:hover{color:hsl(var(--foreground));}
-  .nav-links button::after{
-    content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;
-    background:linear-gradient(90deg, hsl(var(--ai-purple)), hsl(var(--ai-blue)));
-    transition:all .3s;
+}
+
+.skill-card-head{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+}
+
+.skill-card-head h3{
+  font-size:1.4rem;
+  font-weight:700;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.tags.center{
+  justify-content:center;
+}
+
+.skill-tag{
+  padding:6px 16px;
+  border-radius:9999px;
+  font-size:.9rem;
+
+  background:linear-gradient(
+    90deg,
+    hsl(var(--ai-purple)/0.2),
+    hsl(var(--ai-blue)/0.2)
+  );
+
+  border:1px solid hsl(var(--ai-purple)/0.3);
+
+  transition:all .3s;
+}
+
+.skill-tag:hover{
+  transform:scale(1.05);
+  box-shadow:0 4px 12px hsl(var(--ai-purple)/0.3);
+}
+
+
+/* ================= PROJECTS ================= */
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+}
+
+@media (max-width:768px){
+  .projects-grid{
+    grid-template-columns:1fr;
   }
-  .nav-links button:hover::after{width:100%;left:0;}
-  @media (max-width:768px){ .nav-links{display:none;} }
+}
 
-  /* Hero */
-  .hero{
-    min-height:100vh;display:flex;align-items:center;justify-content:center;
-    position:relative;overflow:hidden;
-    background-image:url('hero-bg.jpg');
-    background-size:cover;background-position:center;background-attachment:fixed;
-    text-align:center;padding:0 24px;
+.project-card h3{
+  font-size:1.5rem;
+  font-weight:700;
+  margin:16px 0 12px;
+}
+
+.project-card p{
+  color:hsl(var(--muted-foreground));
+  margin-bottom:20px;
+}
+
+.project-card .tags{
+  margin-bottom:24px;
+}
+
+.project-card .btn-outline{
+  padding:10px 24px;
+  font-size:.9rem;
+}
+
+
+/* ================= CONTACT ================= */
+
+#contact .card{
+  text-align:center;
+}
+
+#contact .lead{
+  color:hsl(var(--muted-foreground));
+  max-width:560px;
+  margin:0 auto 48px;
+  font-size:1.05rem;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+@media (max-width:640px){
+  .contact-grid{
+    grid-template-columns:1fr;
   }
-  .hero-overlay{position:absolute;inset:0;background:hsl(var(--background) / 0.6);}
-  .hero-content{position:relative;z-index:2;max-width:800px;}
-  .hero h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:800;margin-bottom:20px;}
-  .hero .tagline{font-size:clamp(1.1rem,3vw,1.5rem);color:hsl(var(--muted-foreground));margin-bottom:28px;}
-  .hero .bio{font-size:1.1rem;max-width:640px;margin:0 auto 44px;color:hsl(var(--foreground)/0.9);}
-  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+}
 
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:9999px;
-    font-weight:600;font-size:1rem;cursor:pointer;transition:all .3s;border:none;font-family:inherit;
+.contact-item{
+  display:block;
+  padding:24px;
+  border-radius:var(--radius);
+  border:1px solid hsl(var(--border));
+
+  background:linear-gradient(
+    145deg,
+    hsl(var(--card)),
+    hsl(var(--card2))
+  );
+
+  transition:all .3s;
+  text-align:left;
+}
+
+.contact-item:hover{
+  border-color:hsl(var(--ai-purple)/0.5);
+  transform:translateY(-4px);
+}
+
+.contact-item .row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.contact-item .icon-box{
+  padding:12px;
+}
+
+.contact-item .label{
+  font-weight:600;
+}
+
+.contact-item .value{
+  font-size:.85rem;
+  color:hsl(var(--muted-foreground));
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+  padding:32px 24px;
+  border-top:1px solid hsl(var(--border));
+  text-align:center;
+}
+
+footer p{
+  color:hsl(var(--muted-foreground));
+}
+
+.dots{
+  margin-top:16px;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+
+.dots span{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:pulse 1.5s infinite;
+}
+
+.dots span:nth-child(1){
+  background:hsl(var(--ai-purple));
+}
+
+.dots span:nth-child(2){
+  background:hsl(var(--ai-blue));
+  animation-delay:.3s;
+}
+
+.dots span:nth-child(3){
+  background:hsl(var(--ai-cyan));
+  animation-delay:.7s;
+}
+
+@keyframes pulse{
+  0%,100%{
+    opacity:1;
   }
-  .btn-primary{
-    background:linear-gradient(90deg, hsl(var(--ai-purple)), hsl(var(--ai-blue)));
-    color:#fff;box-shadow:0 0 40px hsl(var(--ai-purple)/0.3);
+
+  50%{
+    opacity:.4;
   }
-  .btn-primary:hover{box-shadow:0 0 60px hsl(var(--ai-purple)/0.5);transform:translateY(-2px);}
-  .btn-outline{
-    background:transparent;color:hsl(var(--foreground));
-    border:2px solid hsl(var(--ai-purple)/0.5);
-  }
-  .btn-outline:hover{background:hsl(var(--ai-purple)/0.1);}
+}
 
-  .float-dot{position:absolute;border-radius:50%;opacity:.6;animation:float 6s ease-in-out infinite;}
-  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
-
-  /* Sections */
-  section{padding:100px 0;}
-  .section-alt{background:hsl(var(--muted)/0.3);}
-  h2.section-title{
-    font-size:clamp(2rem,5vw,2.75rem);font-weight:700;text-align:center;margin-bottom:64px;
-  }
-
-  .card{
-    background:linear-gradient(145deg, hsl(var(--card)), hsl(var(--card2)));
-    border:1px solid hsl(var(--border));
-    border-radius:var(--radius);
-    box-shadow:0 10px 40px -10px rgba(0,0,0,.3);
-    padding:40px;
-    transition:all .3s ease;
-  }
-  .card:hover{transform:translateY(-4px);box-shadow:0 20px 50px -10px rgba(0,0,0,.4);}
-
-  .fade-in{opacity:0;transform:translateY(32px);transition:all .7s ease-out;}
-  .fade-in.visible{opacity:1;transform:translateY(0);}
-
-  /* About */
-  #about .card p{color:hsl(var(--muted-foreground));margin-bottom:24px;font-size:1.05rem;}
-  #about .card p:last-child{margin-bottom:0;}
-  .highlight{background:linear-gradient(90deg, hsl(var(--ai-purple)), hsl(var(--ai-blue)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;}
-
-  /* Education */
-  .edu-card{display:flex;gap:24px;align-items:flex-start;margin-bottom:32px;}
-  .edu-card:last-child{margin-bottom:0;}
-  .icon-box{
-    padding:16px;border-radius:12px;flex-shrink:0;
-    background:linear-gradient(90deg, hsl(var(--ai-purple)/0.2), hsl(var(--ai-blue)/0.2));
-  }
-  .icon-box i{font-size:1.5rem;background:linear-gradient(90deg, hsl(var(--ai-purple)), hsl(var(--ai-blue)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-  .edu-card .date{font-size:.85rem;color:hsl(var(--muted-foreground));margin-bottom:4px;}
-  .edu-card h3{font-size:1.5rem;font-weight:700;margin-bottom:8px;}
-  .edu-card .org{color:hsl(var(--muted-foreground));margin-bottom:8px;}
-  .edu-card .note{margin-top:20px;padding:16px;background:hsl(var(--muted)/0.5);border-radius:8px;font-size:.9rem;color:hsl(var(--muted-foreground));}
-
-  /* Certificates */
-  .cert-empty{text-align:center;max-width:480px;margin:0 auto;padding:56px 40px;}
-  .cert-empty .icon-box{width:fit-content;margin:0 auto 16px;}
-  .cert-empty p{color:hsl(var(--muted-foreground));}
-
-  /* Skills */
-  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px;}
-  @media (max-width:768px){.skills-grid{grid-template-columns:1fr;}}
-  .skill-card-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
-  .skill-card-head h3{font-size:1.4rem;font-weight:700;}
-  .tags{display:flex;flex-wrap:wrap;gap:12px;}
-  .tags.center{justify-content:center;}
-  .skill-tag{
-    padding:6px 16px;border-radius:9999px;font-size:.9rem;
-    background:linear-gradient(90deg, hsl(var(--ai-purple)/0.2), hsl(var(--ai-blue)/0.2));
-    border:1px solid hsl(var(--ai-purple)/0.3);
-    transition:all .3s;
-  }
-  .skill-tag:hover{transform:scale(1.05);box-shadow:0 4px 12px hsl(var(--ai-purple)/0.3);}
-
-  /* Projects */
-  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
-  @media (max-width:768px){.projects-grid{grid-template-columns:1fr;}}
-  .project-card h3{font-size:1.5rem;font-weight:700;margin:16px 0 12px;}
-  .project-card p{color:hsl(var(--muted-foreground));margin-bottom:20px;}
-  .project-card .tags{margin-bottom:24px;}
-  .project-card .btn-outline{padding:10px 24px;font-size:.9rem;}
-
-  /* Contact */
-  #contact .card{text-align:center;}
-  #contact .lead{color:hsl(var(--muted-foreground));max-width:560px;margin:0 auto 48px;font-size:1.05rem;}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-  @media (max-width:640px){.contact-grid{grid-template-columns:1fr;}}
-  .contact-item{
-    display:block;padding:24px;border-radius:var(--radius);border:1px solid hsl(var(--border));
-    background:linear-gradient(145deg, hsl(var(--card)), hsl(var(--card2)));
-    transition:all .3s;text-align:left;
-  }
-  .contact-item:hover{border-color:hsl(var(--ai-purple)/0.5);transform:translateY(-4px);}
-  .contact-item .row{display:flex;align-items:center;gap:16px;}
-  .contact-item .icon-box{padding:12px;}
-  .contact-item .label{font-weight:600;}
-  .contact-item .value{font-size:.85rem;color:hsl(var(--muted-foreground));}
-
-  footer{padding:32px 24px;border-top:1px solid hsl(var(--border));text-align:center;}
-  footer p{color:hsl(var(--muted-foreground));}
-  .dots{margin-top:16px;display:flex;justify-content:center;gap:8px;}
-  .dots span{width:8px;height:8px;border-radius:50%;animation:pulse 1.5s infinite;}
-  .dots span:nth-child(1){background:hsl(var(--ai-purple));}
-  .dots span:nth-child(2){background:hsl(var(--ai-blue));animation-delay:.3s;}
-  .dots span:nth-child(3){background:hsl(var(--ai-cyan));animation-delay:.7s;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
 </style>
 </head>
+
 <body>
 
+
+<!-- ================= NAVBAR ================= -->
+
 <nav id="navbar">
+
   <div class="container nav-inner">
-    <div class="logo text-gradient">Hamid Raza</div>
+
+    <div class="logo text-gradient">
+      Hamid Raza
+    </div>
+
     <ul class="nav-links">
-      <li><button onclick="scrollToSection('about')">About</button></li>
-      <li><button onclick="scrollToSection('education')">Education</button></li>
-      <li><button onclick="scrollToSection('certificates')">Certificates</button></li>
-      <li><button onclick="scrollToSection('skills')">Skills</button></li>
-      <li><button onclick="scrollToSection('projects')">Projects</button></li>
-      <li><button onclick="scrollToSection('contact')">Contact</button></li>
+
+      <li>
+        <button onclick="scrollToSection('about')">
+          About
+        </button>
+      </li>
+
+      <li>
+        <button onclick="scrollToSection('education')">
+          Education
+        </button>
+      </li>
+
+      <li>
+        <button onclick="scrollToSection('certificates')">
+          Certificates
+        </button>
+      </li>
+
+      <li>
+        <button onclick="scrollToSection('skills')">
+          Skills
+        </button>
+      </li>
+
+      <li>
+        <button onclick="scrollToSection('projects')">
+          Projects
+        </button>
+      </li>
+
+      <li>
+        <button onclick="scrollToSection('contact')">
+          Contact
+        </button>
+      </li>
+
     </ul>
+
   </div>
+
 </nav>
 
+
+<!-- ================= HERO ================= -->
+
 <section class="hero" id="home">
+
   <div class="hero-overlay"></div>
-  <div class="float-dot" style="top:20%;left:8%;width:16px;height:16px;background:hsl(var(--ai-purple));"></div>
-  <div class="float-dot" style="top:38%;right:12%;width:22px;height:22px;background:hsl(var(--ai-blue));animation-delay:1s;"></div>
-  <div class="float-dot" style="bottom:30%;left:16%;width:12px;height:12px;background:hsl(var(--ai-cyan));animation-delay:2s;"></div>
-  <div class="hero-content">
-    <h1 class="text-gradient">Hamid Raza</h1>
-    <p class="tagline">AI Student | Aspiring Data Scientist | ML Enthusiast</p>
-    <p class="bio">AI student focused on Data Science and Machine Learning, transforming data into actionable insights through analytics, predictive modeling, and intelligent solutions.</p>
-    <div class="hero-btns">
-      <button class="btn btn-primary" onclick="scrollToSection('projects')">View My Work</button>
-      <button class="btn btn-outline" onclick="scrollToSection('contact')">Get In Touch</button>
-    </div>
+
+  <div
+    class="float-dot"
+    style="top:20%;left:8%;width:16px;height:16px;background:hsl(var(--ai-purple));">
   </div>
+
+  <div
+    class="float-dot"
+    style="top:38%;right:12%;width:22px;height:22px;background:hsl(var(--ai-blue));animation-delay:1s;">
+  </div>
+
+  <div
+    class="float-dot"
+    style="bottom:30%;left:16%;width:12px;height:12px;background:hsl(var(--ai-cyan));animation-delay:2s;">
+  </div>
+
+
+  <div class="hero-content">
+
+    <h1 class="text-gradient">
+      Hamid Raza
+    </h1>
+
+    <p class="tagline">
+      AI Student | Aspiring Data Scientist | ML Enthusiast
+    </p>
+
+    <p class="bio">
+      AI student focused on Data Science and Machine Learning,
+      transforming data into actionable insights through analytics,
+      predictive modeling, and intelligent solutions.
+    </p>
+
+    <div class="hero-btns">
+
+      <button
+        class="btn btn-primary"
+        onclick="scrollToSection('projects')">
+        View My Work
+      </button>
+
+      <button
+        class="btn btn-outline"
+        onclick="scrollToSection('contact')">
+        Get In Touch
+      </button>
+
+    </div>
+
+  </div>
+
 </section>
 
+
+<!-- ================= ABOUT ================= -->
+
 <section id="about">
- <section id="about">
+
   <div class="container">
-    <h2 class="section-title text-gradient fade-in">About</h2>
+
+    <h2 class="section-title text-gradient fade-in">
+      About
+    </h2>
 
     <div class="card fade-in">
+
       <p>
-        I’m an <span class="highlight">AI student and aspiring Data Scientist</span>
-        with a strong interest in Data Science, Machine Learning, and Data Analytics.
+        I’m an
+        <span class="highlight">
+          AI student and aspiring Data Scientist
+        </span>
+        with a strong interest in Data Science,
+        Machine Learning, and Data Analytics.
       </p>
 
       <p>
-        I enjoy working with data to uncover meaningful patterns, generate
-        actionable insights, and build <span class="highlight">predictive models</span>
+        I enjoy working with data to uncover meaningful patterns,
+        generate actionable insights, and build
+        <span class="highlight">
+          predictive models
+        </span>
         for real-world problems.
       </p>
 
       <p>
-        My skills include <span class="highlight">Python, SQL, Power BI,
-        Data Analysis, Data Visualization, and Machine Learning</span>.
+        My skills include
+        <span class="highlight">
+          Python, SQL, Power BI,
+          Data Analysis, Data Visualization, and Machine Learning
+        </span>.
         I’m continuously developing my skills to build practical,
         data-driven solutions with meaningful impact.
       </p>
+
     </div>
+
   </div>
+
 </section>
-</section>
+
+
+<!-- ================= EDUCATION ================= -->
 
 <section id="education" class="section-alt">
+
   <div class="container">
-    <h2 class="section-title text-gradient fade-in">Journey & Education</h2>
+
+    <h2 class="section-title text-gradient fade-in">
+      Journey & Education
+    </h2>
 
     <div class="card fade-in" style="margin-bottom:32px;">
+
       <div class="edu-card">
-        <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div>
-          <div class="date">2024 - 2028</div>
-          <h3 class="text-gradient">BS Artificial Intelligence</h3>
-          <div class="org">Quaid-e-Awam University of Engineering Science and Technology</div>
-          <div class="org">Nawabshah, Sindh, Pakistan</div>
-          <div class="note">Focusing on machine learning, deep learning, algorithms, and building intelligent systems.</div>
+
+        <div class="icon-box">
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
+
+        <div>
+
+          <div class="date">
+            2024 - 2028
+          </div>
+
+          <h3 class="text-gradient">
+            BS Artificial Intelligence
+          </h3>
+
+          <div class="org">
+            Quaid-e-Awam University of Engineering Science and Technology
+          </div>
+
+          <div class="org">
+            Nawabshah, Sindh, Pakistan
+          </div>
+
+          <div class="note">
+            Focusing on machine learning, deep learning,
+            algorithms, and building intelligent systems.
+          </div>
+
+        </div>
+
       </div>
+
     </div>
+
+  </div>
+
 </section>
 
 
-```html
+<!-- ================= CERTIFICATES ================= -->
+
 <section id="certificates">
+
   <div class="container">
-    <h2 class="section-title text-gradient fade-in">Certificates</h2>
+
+    <h2 class="section-title text-gradient fade-in">
+      Certificates
+    </h2>
+
 
     <div class="certificates-grid">
 
-      <!-- Certificate 1: Prompt Engineering -->
+
+      <!-- Certificate 1 -->
+
       <div class="card certificate-card fade-in">
+
         <div class="icon-box">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
         </div>
 
-        <h3>Design Prompts for Everyday Work Tasks</h3>
-        <p>Google / Coursera</p>
-        <span>2025</span>
+        <h3>
+          Design Prompts for Everyday Work Tasks
+        </h3>
 
-        <a href="https://www.coursera.org/account/accomplishments/verify/924GZGBHVQZ1"
-           target="_blank"
-           rel="noopener noreferrer">
+        <p>
+          Google / Coursera
+        </p>
+
+        <span>
+          2025
+        </span>
+
+        <a
+          href="https://www.coursera.org/account/accomplishments/verify/924GZGBHVQZ1"
+          target="_blank"
+          rel="noopener noreferrer">
           View Certificate
         </a>
+
       </div>
 
 
-      <!-- Certificate 2: Data Analysis -->
+      <!-- Certificate 2 -->
+
       <div class="card certificate-card fade-in">
+
         <div class="icon-box">
           <i class="fa-solid fa-chart-column"></i>
         </div>
 
-        <h3>Speed Up Data Analysis and Presentation Building</h3>
-        <p>Google / Coursera</p>
-        <span>2025</span>
+        <h3>
+          Speed Up Data Analysis and Presentation Building
+        </h3>
 
-        <a href="https://www.coursera.org/account/accomplishments/verify/2FBUTMIA33SA"
-           target="_blank"
-           rel="noopener noreferrer">
+        <p>
+          Google / Coursera
+        </p>
+
+        <span>
+          2025
+        </span>
+
+        <a
+          href="https://www.coursera.org/account/accomplishments/verify/2FBUTMIA33SA"
+          target="_blank"
+          rel="noopener noreferrer">
           Verify Certificate
         </a>
+
       </div>
 
 
-      <!-- Certificate 3: AI -->
+      <!-- Certificate 3 -->
+
       <div class="card certificate-card fade-in">
+
         <div class="icon-box">
           <i class="fa-solid fa-robot"></i>
         </div>
 
-        <h3>Use AI as a Creative or Expert Partner</h3>
-        <p>Google / Coursera</p>
-        <span>2025</span>
+        <h3>
+          Use AI as a Creative or Expert Partner
+        </h3>
 
-        <a href="https://www.coursera.org/account/accomplishments/verify/Y6TSISUESOL7"
-           target="_blank"
-           rel="noopener noreferrer">
+        <p>
+          Google / Coursera
+        </p>
+
+        <span>
+          2025
+        </span>
+
+        <a
+          href="https://www.coursera.org/account/accomplishments/verify/Y6TSISUESOL7"
+          target="_blank"
+          rel="noopener noreferrer">
           View Certificate
         </a>
+
       </div>
 
 
-      <!-- Certificate 4: Machine Learning -->
+      <!-- Certificate 4 -->
+
       <div class="card certificate-card fade-in">
+
         <div class="icon-box">
           <i class="fa-solid fa-brain"></i>
         </div>
 
-        <h3>Hands-On Python Machine Learning With Real World Projects</h3>
-        <p>Udemy</p>
-        <span>2026</span>
+        <h3>
+          Hands-On Python Machine Learning With Real World Projects
+        </h3>
 
-        <a href="https://www.udemy.com/certificate/UC-8145ead2-037a-4cbc-8b28-5d0e5cefd8b3/"
-           target="_blank"
-           rel="noopener noreferrer">
+        <p>
+          Udemy
+        </p>
+
+        <span>
+          2026
+        </span>
+
+        <a
+          href="https://www.udemy.com/certificate/UC-8145ead2-037a-4cbc-8b28-5d0e5cefd8b3/"
+          target="_blank"
+          rel="noopener noreferrer">
           Verify Certificate
         </a>
+
       </div>
 
 
-      <!-- Certificate 5: Python -->
+      <!-- Certificate 5 -->
+
       <div class="card certificate-card fade-in">
+
         <div class="icon-box">
           <i class="fa-brands fa-python"></i>
         </div>
 
-        <h3>Crash Course on Python</h3>
-        <p>Google / Coursera</p>
-        <span>2025</span>
+        <h3>
+          Crash Course on Python
+        </h3>
 
-        <a href="https://www.coursera.org/account/accomplishments/verify/V9G53XSED3F3"
-           target="_blank"
-           rel="noopener noreferrer">
+        <p>
+          Google / Coursera
+        </p>
+
+        <span>
+          2025
+        </span>
+
+        <a
+          href="https://www.coursera.org/account/accomplishments/verify/V9G53XSED3F3"
+          target="_blank"
+          rel="noopener noreferrer">
           Verify Certificate
         </a>
+
       </div>
 
+
     </div>
+
   </div>
+
 </section>
-```
 
-```
 
+<!-- ================= SKILLS ================= -->
 
 <section id="skills" class="section-alt">
+
   <div class="container">
-    <h2 class="section-title text-gradient fade-in">Skills</h2>
+
+    <h2 class="section-title text-gradient fade-in">
+      Skills
+    </h2>
+
 
     <div class="skills-grid">
+
+
+      <!-- Technical Skills -->
+
       <div class="card fade-in">
+
         <div class="skill-card-head">
-          <div class="icon-box"><i class="fa-solid fa-code"></i></div>
-          <h3 class="text-gradient">Technical Skills</h3>
+
+          <div class="icon-box">
+            <i class="fa-solid fa-code"></i>
+          </div>
+
+          <h3 class="text-gradient">
+            Technical Skills
+          </h3>
+
         </div>
+
+
         <div class="tags">
+
           <span class="skill-tag">Python</span>
           <span class="skill-tag">Java</span>
           <span class="skill-tag">SQL</span>
           <span class="skill-tag">Excel</span>
           <span class="skill-tag">VS Code</span>
           <span class="skill-tag">Google Colab</span>
+
         </div>
+
       </div>
+
+
+      <!-- Soft Skills -->
 
       <div class="card fade-in">
+
         <div class="skill-card-head">
-          <div class="icon-box"><i class="fa-solid fa-users"></i></div>
-          <h3 class="text-gradient">Soft Skills</h3>
+
+          <div class="icon-box">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <h3 class="text-gradient">
+            Soft Skills
+          </h3>
+
         </div>
+
+
         <div class="tags">
-          <span class="skill-tag">Problem-solving</span>
-          <span class="skill-tag">Analytical thinking</span>
-          <span class="skill-tag">Communication</span>
-          <span class="skill-tag">Attention to detail</span>
-          <span class="skill-tag">Business acumen</span>
+
+          <span class="skill-tag">
+            Problem-solving
+          </span>
+
+          <span class="skill-tag">
+            Analytical thinking
+          </span>
+
+          <span class="skill-tag">
+            Communication
+          </span>
+
+          <span class="skill-tag">
+            Attention to detail
+          </span>
+
+          <span class="skill-tag">
+            Business acumen
+          </span>
+
         </div>
+
       </div>
+
     </div>
 
-    <div class="card fade-in" style="text-align:center;">
-      <div class="skill-card-head" style="justify-content:center;">
-        <div class="icon-box"><i class="fa-solid fa-database"></i></div>
-        <h3 class="text-gradient">Data Science & Tools</h3>
+
+    <!-- Data Science -->
+
+    <div
+      class="card fade-in"
+      style="text-align:center;">
+
+      <div
+        class="skill-card-head"
+        style="justify-content:center;">
+
+        <div class="icon-box">
+          <i class="fa-solid fa-database"></i>
+        </div>
+
+        <h3 class="text-gradient">
+          Data Science & Tools
+        </h3>
+
       </div>
+
+
       <div class="tags center">
+
         <span class="skill-tag">Data Collection</span>
         <span class="skill-tag">Data Cleaning</span>
         <span class="skill-tag">Data Visualization</span>
@@ -434,119 +1208,521 @@
         <span class="skill-tag">Machine Learning</span>
         <span class="skill-tag">EDA</span>
         <span class="skill-tag">Feature Engineering</span>
+
       </div>
+
     </div>
+
   </div>
+
 </section>
+
+
+<!-- ================= PROJECTS ================= -->
 
 <section id="projects">
+
   <div class="container">
-    <h2 class="section-title text-gradient fade-in">Featured Projects</h2>
+
+    <h2 class="section-title text-gradient fade-in">
+      Featured Projects
+    </h2>
+
+
     <div class="projects-grid">
 
-      <div class="card project-card fade-in">
-        <div class="icon-box" style="width:fit-content;"><i class="fa-solid fa-chart-line"></i></div>
-        <h3 class="text-gradient">Product Sales Dashboard 2026</h3>
-        <p>A comprehensive dashboard designed to analyze and visualize product sales data, enabling data-driven business decisions and revenue tracking.</p>
-        <div class="tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Excel</span><span class="skill-tag">Data Visualization</span></div>
-        <a class="btn btn-outline" href="https://github.com/hamidraza6/Product-Sales-Dashboard-2026" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
-      </div>
+
+      <!-- Project 1 -->
 
       <div class="card project-card fade-in">
-        <div class="icon-box" style="width:fit-content;"><i class="fa-solid fa-building-columns"></i></div>
-        <h3 class="text-gradient">Bank Performance Dashboard</h3>
-        <p>An interactive dashboard visualizing key banking performance indicators, branch analytics, and customer metrics to assess overall financial health.</p>
-        <div class="tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Excel</span><span class="skill-tag">Data Analysis</span></div>
-        <a class="btn btn-outline" href="https://github.com/hamidraza6/Bank-Performance-Dashborad" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+
+        <div
+          class="icon-box"
+          style="width:fit-content;">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+
+        <h3 class="text-gradient">
+          Product Sales Dashboard 2026
+        </h3>
+
+        <p>
+          A comprehensive dashboard designed to analyze
+          and visualize product sales data, enabling
+          data-driven business decisions and revenue tracking.
+        </p>
+
+        <div class="tags">
+
+          <span class="skill-tag">
+            Power BI
+          </span>
+
+          <span class="skill-tag">
+            Excel
+          </span>
+
+          <span class="skill-tag">
+            Data Visualization
+          </span>
+
+        </div>
+
+        <a
+          class="btn btn-outline"
+          href="https://github.com/hamidraza6/Product-Sales-Dashboard-2026"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <i class="fa-brands fa-github"></i>
+          Source Code
+
+        </a>
+
       </div>
 
-      <div class="card project-card fade-in">
-        <div class="icon-box" style="width:fit-content;"><i class="fa-solid fa-users"></i></div>
-        <h3 class="text-gradient">Bank Queue Management System</h3>
-        <p>A Python-based system designed to efficiently manage and track customer queues in a banking environment, reducing wait times and improving service.</p>
-        <div class="tags"><span class="skill-tag">Python</span><span class="skill-tag">Data Structures</span><span class="skill-tag">Algorithms</span></div>
-        <a class="btn btn-outline" href="https://github.com/hamidraza6/Bank-Queue-Management-System" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
-      </div>
+
+      <!-- Project 2 -->
 
       <div class="card project-card fade-in">
-        <div class="icon-box" style="width:fit-content;"><i class="fa-solid fa-book"></i></div>
-        <h3 class="text-gradient">Multi-page Book Scraper</h3>
-        <p>Multi-page web scraping project using Python, Requests, BeautifulSoup, and Pandas to automatically extract and compile book data.</p>
-        <div class="tags"><span class="skill-tag">Python</span><span class="skill-tag">BeautifulSoup</span><span class="skill-tag">Pandas</span></div>
-        <a class="btn btn-outline" href="https://github.com/hamidraza6/Multi-page-book-scraper" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+
+        <div
+          class="icon-box"
+          style="width:fit-content;">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+        <h3 class="text-gradient">
+          Bank Performance Dashboard
+        </h3>
+
+        <p>
+          An interactive dashboard visualizing key banking
+          performance indicators, branch analytics, and
+          customer metrics to assess overall financial health.
+        </p>
+
+        <div class="tags">
+
+          <span class="skill-tag">
+            Power BI
+          </span>
+
+          <span class="skill-tag">
+            Excel
+          </span>
+
+          <span class="skill-tag">
+            Data Analysis
+          </span>
+
+        </div>
+
+        <a
+          class="btn btn-outline"
+          href="https://github.com/hamidraza6/Bank-Performance-Dashborad"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <i class="fa-brands fa-github"></i>
+          Source Code
+
+        </a>
+
       </div>
 
+
+      <!-- Project 3 -->
+
       <div class="card project-card fade-in">
-        <div class="icon-box" style="width:fit-content;"><i class="fa-solid fa-cart-shopping"></i></div>
-        <h3 class="text-gradient">Retail Sales Performance Dashboard</h3>
-        <p>A dynamic dashboard for tracking and analyzing retail sales metrics, providing actionable insights into store performance and product trends.</p>
-        <div class="tags"><span class="skill-tag">Power BI</span><span class="skill-tag">SQL</span><span class="skill-tag">Data Analysis</span></div>
-        <a class="btn btn-outline" href="https://github.com/hamidraza6/Retail-Sales-Performance-Dashboard." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+
+        <div
+          class="icon-box"
+          style="width:fit-content;">
+          <i class="fa-solid fa-users"></i>
+        </div>
+
+        <h3 class="text-gradient">
+          Bank Queue Management System
+        </h3>
+
+        <p>
+          A Python-based system designed to efficiently
+          manage and track customer queues in a banking
+          environment, reducing wait times and improving service.
+        </p>
+
+        <div class="tags">
+
+          <span class="skill-tag">
+            Python
+          </span>
+
+          <span class="skill-tag">
+            Data Structures
+          </span>
+
+          <span class="skill-tag">
+            Algorithms
+          </span>
+
+        </div>
+
+        <a
+          class="btn btn-outline"
+          href="https://github.com/hamidraza6/Bank-Queue-Management-System"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <i class="fa-brands fa-github"></i>
+          Source Code
+
+        </a>
+
       </div>
+
+
+      <!-- Project 4 -->
+
+      <div class="card project-card fade-in">
+
+        <div
+          class="icon-box"
+          style="width:fit-content;">
+          <i class="fa-solid fa-book"></i>
+        </div>
+
+        <h3 class="text-gradient">
+          Multi-page Book Scraper
+        </h3>
+
+        <p>
+          Multi-page web scraping project using Python,
+          Requests, BeautifulSoup, and Pandas to automatically
+          extract and compile book data.
+        </p>
+
+        <div class="tags">
+
+          <span class="skill-tag">
+            Python
+          </span>
+
+          <span class="skill-tag">
+            BeautifulSoup
+          </span>
+
+          <span class="skill-tag">
+            Pandas
+          </span>
+
+        </div>
+
+        <a
+          class="btn btn-outline"
+          href="https://github.com/hamidraza6/Multi-page-book-scraper"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <i class="fa-brands fa-github"></i>
+          Source Code
+
+        </a>
+
+      </div>
+
+
+      <!-- Project 5 -->
+
+      <div class="card project-card fade-in">
+
+        <div
+          class="icon-box"
+          style="width:fit-content;">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <h3 class="text-gradient">
+          Retail Sales Performance Dashboard
+        </h3>
+
+        <p>
+          A dynamic dashboard for tracking and analyzing
+          retail sales metrics, providing actionable insights
+          into store performance and product trends.
+        </p>
+
+        <div class="tags">
+
+          <span class="skill-tag">
+            Power BI
+          </span>
+
+          <span class="skill-tag">
+            SQL
+          </span>
+
+          <span class="skill-tag">
+            Data Analysis
+          </span>
+
+        </div>
+
+        <a
+          class="btn btn-outline"
+          href="https://github.com/hamidraza6/Retail-Sales-Performance-Dashboard."
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <i class="fa-brands fa-github"></i>
+          Source Code
+
+        </a>
+
+      </div>
+
 
     </div>
+
   </div>
+
 </section>
+
+
+<!-- ================= CONTACT ================= -->
 
 <section id="contact" class="section-alt">
+
   <div class="container">
-    <h2 class="section-title text-gradient fade-in">Get In Touch</h2>
+
+    <h2 class="section-title text-gradient fade-in">
+      Get In Touch
+    </h2>
+
     <div class="card fade-in">
-      <p class="lead">I'm currently seeking an internship role as a Data Scientist where I can apply my skills in a real-world environment. Whether you have an opportunity, a project idea, or just want to say hi, I'd love to hear from you!</p>
+
+      <p class="lead">
+        I'm currently seeking an internship role as a Data Scientist
+        where I can apply my skills in a real-world environment.
+        Whether you have an opportunity, a project idea, or just
+        want to say hi, I'd love to hear from you!
+      </p>
+
+
       <div class="contact-grid">
-        <a class="contact-item" href="mailto:hamidraza71450@gmail.com" target="_blank" rel="noopener noreferrer">
+
+
+        <!-- Email -->
+
+        <a
+          class="contact-item"
+          href="mailto:hamidraza71450@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer">
+
           <div class="row">
-            <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
-            <div><div class="label">Email</div><div class="value">hamidraza71450@gmail.com</div></div>
+
+            <div class="icon-box">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+
+              <div class="label">
+                Email
+              </div>
+
+              <div class="value">
+                hamidraza71450@gmail.com
+              </div>
+
+            </div>
+
           </div>
+
         </a>
-        <a class="contact-item" href="https://www.linkedin.com/in/hamid-raza-data-scientist" target="_blank" rel="noopener noreferrer">
+
+
+        <!-- LinkedIn -->
+
+        <a
+          class="contact-item"
+          href="https://www.linkedin.com/in/hamid-raza-data-scientist"
+          target="_blank"
+          rel="noopener noreferrer">
+
           <div class="row">
-            <div class="icon-box"><i class="fa-brands fa-linkedin-in"></i></div>
-            <div><div class="label">LinkedIn</div><div class="value">hamid-raza-data-scientist</div></div>
+
+            <div class="icon-box">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </div>
+
+            <div>
+
+              <div class="label">
+                LinkedIn
+              </div>
+
+              <div class="value">
+                hamid-raza-data-scientist
+              </div>
+
+            </div>
+
           </div>
+
         </a>
-        <a class="contact-item" href="https://github.com/hamidraza6?tab=repositories" target="_blank" rel="noopener noreferrer">
+
+
+        <!-- GitHub -->
+
+        <a
+          class="contact-item"
+          href="https://github.com/hamidraza6?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer">
+
           <div class="row">
-            <div class="icon-box"><i class="fa-brands fa-github"></i></div>
-            <div><div class="label">GitHub</div><div class="value">hamidraza6</div></div>
+
+            <div class="icon-box">
+              <i class="fa-brands fa-github"></i>
+            </div>
+
+            <div>
+
+              <div class="label">
+                GitHub
+              </div>
+
+              <div class="value">
+                hamidraza6
+              </div>
+
+            </div>
+
           </div>
+
         </a>
-        <a class="contact-item" href="https://www.kaggle.com/raza163" target="_blank" rel="noopener noreferrer">
+
+
+        <!-- Kaggle -->
+
+        <a
+          class="contact-item"
+          href="https://www.kaggle.com/raza163"
+          target="_blank"
+          rel="noopener noreferrer">
+
           <div class="row">
-            <div class="icon-box"><i class="fa-solid fa-trophy"></i></div>
-            <div><div class="label">Kaggle</div><div class="value">raza163</div></div>
+
+            <div class="icon-box">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div>
+
+              <div class="label">
+                Kaggle
+              </div>
+
+              <div class="value">
+                raza163
+              </div>
+
+            </div>
+
           </div>
+
         </a>
+
+
       </div>
+
     </div>
+
   </div>
+
 </section>
 
+
+<!-- ================= FOOTER ================= -->
+
 <footer>
-  <p>© 2026 Hamid Raza. Built with passion for AI and data science.</p>
-  <div class="dots"><span></span><span></span><span></span></div>
+
+  <p>
+    © 2026 Hamid Raza.
+    Built with passion for AI and data science.
+  </p>
+
+  <div class="dots">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </div>
+
 </footer>
 
+
+<!-- ================= JAVASCRIPT ================= -->
+
 <script>
+
   // Navbar background on scroll
+
   window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+
+    document
+      .getElementById('navbar')
+      .classList
+      .toggle('scrolled', window.scrollY > 50);
+
   });
 
+
   // Smooth scroll to section
+
   function scrollToSection(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+    document
+      .getElementById(id)
+      ?.scrollIntoView({
+        behavior:'smooth'
+      });
+
   }
 
-  // Fade-in on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
 
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  // Fade-in on scroll
+
+  const observer = new IntersectionObserver(
+
+    (entries) => {
+
+      entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+          entry.target.classList.add('visible');
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold:0.1
+    }
+
+  );
+
+
+  document
+    .querySelectorAll('.fade-in')
+    .forEach(el => observer.observe(el));
+
 </script>
 
 </body>
